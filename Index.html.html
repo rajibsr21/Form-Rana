@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rana Entertainment — Formulir Booking Resmi 2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0C12' stroke='%23D4AF6A' stroke-width='2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Didot,Bodoni MT,Times New Roman,Georgia,serif' font-size='38' fill='%23FCF8E8'%3ER%3C/text%3E%3Crect x='18' y='49' width='4' height='4' transform='rotate(45 20 51)' fill='%23D4AF6A'/%3E%3Crect x='42' y='49' width='4' height='4' transform='rotate(45 44 51)' fill='%23D4AF6A'/%3E%3C/svg%3E">
+  <style>
+    /* =====================================================================
+       RANA ENTERTAINMENT — CLIENT-ONLY BOOKING FORM (2026)
+       Theme: Midnight Obsidian & Champagne Gold | Pure CSS (Offline-Ready)
+       ===================================================================== */
+    :root {
+      --bg: #0A0C12;
+      --surface: #121622;
+      --surface-2: #171C2B;
+      --surface-3: #1E2436;
+      --border: rgba(212, 175, 106, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(212, 175, 106, 0.58);
+
+      --gold: #D4AF6A;
+      --gold-light: #F0D59B;
+      --gold-cream: #FCF8E8;
+      --gold-soft: rgba(212, 175, 106, 0.13);
+
+      --text: #F7F4EC;
+      --text-muted: #A3AAB8;
+      --text-dim: #6F7789;
+
+      --wa: #25D366;
+      --wa-dark: #1CA851;
+      --wa-soft: rgba(37, 211, 102, 0.13);
+      --error: #F46A7E;
+      --error-soft: rgba(244, 106, 126, 0.14);
+
+      --radius-sm: 9px;
+      --radius-md: 13px;
+      --radius-lg: 18px;
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-serif: 'Didot', 'Bodoni MT', 'Times New Roman', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(212, 175, 106, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(212, 175, 106, 0.07) 0%, transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--gold-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .num { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .hero-header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(18, 22, 34, 0.92), rgba(10, 12, 18, 0.96));
+      padding: 24px 18px 20px;
+      text-align: center;
+    }
+    .brand-svg-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 4.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .official-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      font-size: 11.6px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .official-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+    .hero-desc {
+      max-width: 620px;
+      margin: 10px auto 0;
+      font-size: 13.4px;
+      color: var(--text-muted);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .step-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(212, 175, 106, 0.24), rgba(212, 175, 106, 0.08));
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 13.5px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .section-sub {
+      margin: 3px 0 0;
+      font-size: 12.8px;
+      color: var(--text-muted);
+    }
+
+    /* Category Filter Tabs */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12.6px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 106, 0.25), rgba(212, 175, 106, 0.1));
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* Category Header & Package Grid */
+    .cat-block { margin-bottom: 20px; }
+    .cat-block:last-child { margin-bottom: 0; }
+    .cat-title-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .cat-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--gold-light);
+      margin: 0;
+    }
+    .cat-count {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .cat-desc {
+      font-size: 12.4px;
+      color: var(--text-muted);
+      margin: 0 0 11px;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .pkg-card {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 15px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: all 0.17s ease;
+    }
+    .pkg-card:hover {
+      border-color: var(--border);
+      background: var(--surface-3);
+      transform: translateY(-1px);
+    }
+    .pkg-card.selected {
+      border-color: var(--gold);
+      background: linear-gradient(155deg, rgba(212, 175, 106, 0.16), var(--surface-2) 65%);
+      box-shadow: 0 0 0 1px rgba(212, 175, 106, 0.35), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .pkg-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pkg-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .pkg-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: transparent;
+      background: rgba(10, 12, 18, 0.5);
+      transition: all 0.15s ease;
+    }
+    .pkg-card.selected .pkg-check {
+      background: var(--gold);
+      border-color: var(--gold-light);
+      color: #0A0C12;
+    }
+    .pkg-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: -0.2px;
+    }
+    .pkg-formation {
+      font-size: 12.1px;
+      color: var(--text-muted);
+      background: rgba(10, 12, 18, 0.45);
+      border-left: 2.5px solid var(--gold);
+      border-radius: 6px;
+      padding: 7px 9px;
+      line-height: 1.4;
+    }
+
+    /* Additional Checkboxes */
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .addon-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .addon-card:hover { border-color: var(--border); background: var(--surface-3); }
+    .addon-card.selected {
+      border-color: var(--gold);
+      background: linear-gradient(155deg, rgba(212, 175, 106, 0.13), var(--surface-2) 70%);
+    }
+    .addon-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .addon-body { flex: 1; min-width: 0; }
+    .addon-name { font-size: 14.2px; font-weight: 700; color: var(--text); }
+    .addon-price { font-size: 14px; font-weight: 800; color: var(--gold-light); margin: 2px 0 4px; }
+    .addon-desc { font-size: 12px; color: var(--text-muted); line-height: 1.38; }
+    .info-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 106, 0.36);
+      color: var(--gold-light);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .col-span-2 { grid-column: span 2; }
+    .field label {
+      display: block;
+      font-size: 12.6px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .req { color: var(--error); margin-left: 2px; }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #0D1019;
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input::placeholder, .textarea::placeholder { color: var(--text-dim); }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.18);
+    }
+    .input.is-invalid, .select.is-invalid, .textarea.is-invalid {
+      border-color: var(--error) !important;
+      box-shadow: 0 0 0 3px var(--error-soft) !important;
+    }
+    .select option { background: var(--surface); color: var(--text); }
+    .field-hint {
+      font-size: 11.8px;
+      color: var(--gold-light);
+      margin-top: 5px;
+    }
+    .field-error {
+      font-size: 11.8px;
+      color: var(--error);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    /* Radio Area Cards */
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: #0D1019;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .radio-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .radio-card input {
+      margin-top: 3px;
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+    }
+    .radio-title { font-size: 13.4px; font-weight: 700; color: var(--text); }
+    .radio-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+
+    /* Terms & Services Panel */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .info-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .info-panel h4 {
+      margin: 0 0 9px;
+      font-size: 12.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-light);
+    }
+    .info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.6px;
+      color: var(--text-muted);
+    }
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.42;
+    }
+    .info-list .bullet {
+      width: 6px;
+      height: 6px;
+      margin-top: 7px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: rgba(212, 175, 106, 0.06);
+      cursor: pointer;
+    }
+    .consent-box.is-invalid {
+      border-color: var(--error);
+      background: var(--error-soft);
+    }
+    .consent-box input {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .consent-text { font-size: 13px; color: var(--text); line-height: 1.45; }
+    .transparency-note {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--gold);
+      background: #0D1019;
+      font-size: 12.2px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Sticky Summary Panel (Desktop) */
+    .summary-card {
+      position: sticky;
+      top: 18px;
+      background: linear-gradient(180deg, #161B2A, #111521);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    .summary-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--gold-light);
+      margin: 0 0 3px;
+    }
+    .summary-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .sum-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+    .sum-item .label { color: var(--text-muted); }
+    .sum-item .val { font-weight: 700; color: var(--text); text-align: right; white-space: nowrap; }
+    .sum-empty {
+      padding: 12px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .sum-divider {
+      border-top: 1px dashed var(--border);
+      margin: 10px 0;
+    }
+    .sum-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 4px 0;
+    }
+    .sum-total-row .label { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .sum-total-row .val { font-size: 22px; font-weight: 800; color: var(--gold-light); }
+    .transport-tag {
+      font-size: 11.4px;
+      color: var(--gold-light);
+      text-align: right;
+      margin-top: -2px;
+      margin-bottom: 6px;
+    }
+    .dp-box {
+      margin-top: 10px;
+      background: rgba(10, 12, 18, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dp-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.6px;
+    }
+    .dp-row strong { color: var(--text); }
+    .dp-row.dp-accent strong { color: var(--gold-light); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13.8px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn-block { width: 100%; }
+    .btn-wa {
+      background: linear-gradient(135deg, #25D366, #1BAA52);
+      color: #071A0E;
+      border-color: #D4AF6A;
+      box-shadow: 0 6px 22px rgba(37, 211, 102, 0.25);
+    }
+    .btn-wa:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #F0D59B, #C9A154);
+      color: #0A0C12;
+      border-color: var(--gold-light);
+    }
+    .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-dark {
+      background: var(--surface-3);
+      color: var(--text);
+      border-color: var(--border-soft);
+    }
+    .btn-dark:hover { border-color: var(--border); background: #252C42; }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--gold-soft); }
+
+    /* Mobile Sticky Bottom Bar */
+    .mobile-sticky {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(12, 15, 23, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .m-sticky-label { font-size: 10.8px; color: var(--text-muted); }
+    .m-sticky-val { font-size: 16.5px; font-weight: 800; color: var(--gold-light); line-height: 1.2; }
+    .m-sticky-dp { font-size: 10.6px; color: var(--text-muted); }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 24px 18px 40px;
+      text-align: center;
+      font-size: 12.6px;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 8px 0 6px;
+    }
+
+    /* Alert Banner inside Modal / Form */
+    .error-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(244, 106, 126, 0.45);
+      background: var(--error-soft);
+      color: #FFD5DC;
+      font-size: 12.8px;
+      margin-bottom: 16px;
+    }
+
+    /* Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 7, 11, 0.8);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal {
+      width: 100%;
+      max-width: 660px;
+      max-height: 92vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popIn 0.18s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: #0D1019;
+      border-bottom: 2px solid var(--gold);
+    }
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--gold-light);
+      margin: 0;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { border-color: var(--gold); color: var(--gold-light); }
+    .modal-body { padding: 20px; overflow-y: auto; }
+    .ref-card {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(212, 175, 106, 0.16), rgba(10, 12, 18, 0.8));
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .ref-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--text-muted); }
+    .ref-code { font-size: 24px; font-weight: 800; color: var(--gold-light); letter-spacing: 1.5px; margin: 4px 0 6px; }
+    .ref-status {
+      display: inline-block;
+      font-size: 10.6px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 106, 0.18);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+    }
+    .wa-preview {
+      background: #0A0C12;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 12.6px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: #E7E9EF;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .modal-actions .full { grid-column: span 2; }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0D1019;
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--gold);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      max-width: 340px;
+    }
+
+    /* Hidden Print-Only Card */
+    .print-sheet { display: none; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+    }
+    @media (max-width: 720px) {
+      .container { padding: 16px 12px 104px; }
+      .section-card { padding: 16px 14px; }
+      .pkg-grid, .addon-grid, .form-grid, .radio-grid, .terms-grid, .modal-actions {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2, .modal-actions .full { grid-column: span 1; }
+      .mobile-sticky { display: flex; }
+      .site-footer { padding-bottom: 98px; }
+      .toast-wrap { left: 12px; right: 12px; top: 12px; }
+      .toast { max-width: none; }
+    }
+
+    /* Print Styles (Draft Pengajuan Booking — Bersih & Resmi) */
+    @page { size: A4 portrait; margin: 14mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #FFFFFF !important; color: #11141D !important; }
+      .hero-header, .container, .site-footer, .mobile-sticky, .modal-backdrop, .toast-wrap { display: none !important; }
+      .print-sheet {
+        display: block !important;
+        font-family: var(--font-sans);
+        color: #11141D;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .ps-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid #D4AF6A;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+      }
+      .ps-title {
+        font-family: var(--font-serif);
+        font-size: 20px;
+        margin: 0;
+        color: #11141D;
+      }
+      .ps-banner {
+        background: #FDF6E4;
+        border: 1.5px solid #D4AF6A;
+        color: #6B4F10;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 11px;
+        letter-spacing: 0.6px;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      .ps-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .ps-box {
+        border: 1px solid #E5DFD0;
+        border-radius: 6px;
+        padding: 10px 12px;
+        background: #FAF9F5;
+      }
+      .ps-box h4 {
+        margin: 0 0 6px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #9A762A;
+      }
+      .ps-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+      }
+      .ps-table th {
+        background: #11141D;
+        color: #F0D59B;
+        text-align: left;
+        padding: 8px 10px;
+        font-size: 10.5px;
+        text-transform: uppercase;
+      }
+      .ps-table td {
+        border-bottom: 1px solid #E5DFD0;
+        padding: 8px 10px;
+        vertical-align: top;
+      }
+      .ps-summary {
+        margin-left: auto;
+        width: 320px;
+        border: 1px solid #D4AF6A;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+      .ps-sum-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 12px;
+        border-bottom: 1px solid #EFEAE0;
+      }
+      .ps-sum-row.dark {
+        background: #11141D;
+        color: #FFFFFF;
+        font-weight: 800;
+        border-bottom: none;
+      }
+      .ps-sum-row.dark .gold { color: #F0D59B; }
+      .ps-note {
+        font-size: 10.5px;
+        color: #4A515E;
+        border-top: 1px dashed #D7D1C2;
+        padding-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Resmi Rana Entertainment -->
+  <header class="hero-header">
+    <div class="brand-svg-wrap">
+      <svg viewBox="0 0 320 100" width="188" height="58" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rana">
+        <text x="160" y="73" text-anchor="middle" fill="#FCF8E8" font-family="'Didot', 'Bodoni MT', 'Times New Roman', Georgia, serif" font-size="86" font-weight="400" letter-spacing="1.5">Rana</text>
+        <rect x="44" y="83" width="6.5" height="6.5" transform="rotate(45 47.25 86.25)" fill="#D4AF6A"/>
+        <rect x="270" y="83" width="6.5" height="6.5" transform="rotate(45 273.25 86.25)" fill="#D4AF6A"/>
+      </svg>
+      <div class="brand-sub">Entertainment</div>
+    </div>
+    <div>
+      <span class="official-pill"><span class="dot"></span> Formulir Booking Resmi 2026</span>
+    </div>
+    <p class="hero-desc">Pilih paket hiburan terbaik untuk acara Anda, lengkapi detail jadwal, dan kirim pengajuan booking langsung ke WhatsApp admin kami.</p>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="container">
+    <div id="globalError" class="error-banner hidden" role="alert">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div id="globalErrorText"></div>
+    </div>
+
+    <div class="layout-grid">
+      <!-- Kolom Kiri: Langkah Booking -->
+      <div>
+        <!-- Step 1: Pilih Paket Utama -->
+        <section class="section-card" id="secPackage">
+          <div class="section-head">
+            <div class="step-badge">1</div>
+            <div>
+              <h2 class="section-title">Pilih Paket Utama</h2>
+              <p class="section-sub">Pilih satu dari 13 paket resmi Rana Entertainment 2026 sesuai konsep acara Anda.</p>
+            </div>
+          </div>
+
+          <div class="tab-row" id="categoryTabs"></div>
+          <div id="packagesContainer"></div>
+          <div id="err_package" class="field-error hidden">Silakan pilih salah satu paket utama terlebih dahulu.</div>
+        </section>
+
+        <!-- Step 2: Pilih Additional -->
+        <section class="section-card" id="secAddons">
+          <div class="section-head">
+            <div class="step-badge">2</div>
+            <div>
+              <h2 class="section-title">Additional / Tambahan (Opsional)</h2>
+              <p class="section-sub">Centang layanan tambahan jika diperlukan untuk menyempurnakan acara Anda.</p>
+            </div>
+          </div>
+          <div class="addon-grid" id="addonsContainer"></div>
+        </section>
+
+        <!-- Step 3: Data Pemesan & Detail Acara -->
+        <section class="section-card" id="secForm">
+          <div class="section-head">
+            <div class="step-badge">3</div>
+            <div>
+              <h2 class="section-title">Data Pemesan &amp; Detail Acara</h2>
+              <p class="section-sub">Pastikan nomor WhatsApp aktif agar admin dapat segera mengonfirmasi jadwal Anda.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="f_name">Nama Lengkap Pemesan / Pengantin / PJ <span class="req">*</span></label>
+              <input type="text" id="f_name" class="input" placeholder="Contoh: Dimas &amp; Alya">
+              <div id="err_name" class="field-error hidden"></div>
+            </div>
+
+            <div class="field">
+              <label for="f_phone">Nomor WhatsApp Aktif <span class="req">*</span></label>
+              <input type="tel" id="f_phone" class="input num" placeholder="Contoh: 081234567890">
+              <div id="err_phone" class="field-error hidden"></div>
+            </div>
+
+            <div class="field">
+              <label for="f_eventType">Jenis Acara <span class="req">*</span></label>
+              <select id="f_eventType" class="select">
+                <option value="">-- Pilih Jenis Acara --</option>
+                <option value="Wedding / Pernikahan">Wedding / Pernikahan</option>
+                <option value="Engagement / Lamaran">Engagement / Lamaran</option>
+                <option value="Khitanan / Walimahan">Khitanan / Walimahan</option>
+                <option value="Event Sekolah / Kampus">Event Sekolah / Kampus</option>
+                <option value="Gathering / Corporate">Gathering / Corporate</option>
+                <option value="Ulang Tahun">Ulang Tahun</option>
+                <option value="Konser / Festival">Konser / Festival</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <div id="err_eventType" class="field-error hidden"></div>
+            </div>
+
+            <div class="field hidden" id="otherEventWrap">
+              <label for="f_eventOther">Sebutkan Jenis Acara <span class="req">*</span></label>
+              <input type="text" id="f_eventOther" class="input" placeholder="Contoh: Tasyakuran / Reuni">
+              <div id="err_eventOther" class="field-error hidden"></div>
+            </div>
+
+            <div class="field">
+              <label for="f_date">Tanggal Acara <span class="req">*</span></label>
+              <input type="date" id="f_date" class="input num">
+              <div id="dateFormattedHint" class="field-hint hidden"></div>
+              <div id="err_date" class="field-error hidden"></div>
+            </div>
+
+            <div class="field">
+              <label for="f_time">Jam Mulai Acara / Perform <span class="req">*</span></label>
+              <input type="time" id="f_time" class="input num">
+              <div id="err_time" class="field-error hidden"></div>
+            </div>
+
+            <div class="field">
+              <label for="f_session">Sesi Acara (Opsional)</label>
+              <select id="f_session" class="select">
+                <option value="">Tidak ditentukan</option>
+                <option value="Pagi">Pagi</option>
+                <option value="Siang">Siang</option>
+                <option value="Sore">Sore</option>
+                <option value="Malam">Malam</option>
+              </select>
+            </div>
+
+            <div class="field col-span-2">
+              <label for="f_venue">Nama Gedung / Alamat Lengkap Lokasi Acara <span class="req">*</span></label>
+              <textarea id="f_venue" class="textarea" rows="3" placeholder="Contoh: Gedung Serbaguna, Jl. ... Kecamatan / Kota"></textarea>
+              <div id="err_venue" class="field-error hidden"></div>
+            </div>
+
+            <div class="field col-span-2">
+              <label>Area Lokasi <span class="req">*</span></label>
+              <div class="radio-grid">
+                <label class="radio-card selected" id="areaDalamCard">
+                  <input type="radio" name="area" value="Dalam Kota" checked>
+                  <div>
+                    <div class="radio-title">Dalam Kota</div>
+                    <div class="radio-sub">Tanpa tambahan biaya transport luar kota.</div>
+                  </div>
+                </label>
+                <label class="radio-card" id="areaLuarCard">
+                  <input type="radio" name="area" value="Luar Kota">
+                  <div>
+                    <div class="radio-title">Luar Kota</div>
+                    <div class="radio-sub">+ biaya transport, konfirmasi admin.</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field col-span-2">
+              <label for="f_dresscode">Request Dresscode / Tema Kostum (Opsional)</label>
+              <input type="text" id="f_dresscode" class="input" placeholder="Contoh: Hitam &amp; Gold / Batik / Putih Elegan">
+            </div>
+
+            <div class="field col-span-2">
+              <label for="f_notes">Catatan Tambahan / Request Lagu Awal (Opsional)</label>
+              <textarea id="f_notes" class="textarea" rows="3" placeholder="Tulis nuansa musik atau request lagu awal (catatan: request lagu maksimal H-2 minggu sebelum acara)."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 4: Service, Regulation & Persetujuan -->
+        <section class="section-card" id="secTerms">
+          <div class="section-head">
+            <div class="step-badge">4</div>
+            <div>
+              <h2 class="section-title">Layanan Termasuk &amp; Ketentuan Booking</h2>
+              <p class="section-sub">Mohon baca dan setujui ketentuan resmi sebelum mengirim pengajuan booking.</p>
+            </div>
+          </div>
+
+          <div class="terms-grid">
+            <div class="info-panel">
+              <h4>Service (Layanan Termasuk)</h4>
+              <ul class="info-list">
+                <li><span class="bullet"></span><span>Durasi perform maksimal 2–3 jam</span></li>
+                <li><span class="bullet"></span><span>Song by Request</span></li>
+                <li><span class="bullet"></span><span>Dresscode by Request</span></li>
+                <li><span class="bullet"></span><span>Free Wedding Entrance</span></li>
+                <li><span class="bullet"></span><span>Player standby 1 jam sebelum perform</span></li>
+              </ul>
+            </div>
+            <div class="info-panel">
+              <h4>Regulation (Ketentuan Booking)</h4>
+              <ul class="info-list">
+                <li><span class="bullet"></span><span>Untuk booking tanggal berlaku Down Payment (DP) Rp 500.000 sebagai tanda jadi</span></li>
+                <li><span class="bullet"></span><span>Pelunasan pembayaran maksimal H-2</span></li>
+                <li><span class="bullet"></span><span>Jika terjadi pembatalan, maka tidak ada pengembalian DP</span></li>
+                <li><span class="bullet"></span><span>Overtime Rp 100.000/jam/player</span></li>
+                <li><span class="bullet"></span><span>Luar kota ada tambahan biaya transport</span></li>
+                <li><span class="bullet"></span><span>Charge untuk mengiringi Guest Star berlaku</span></li>
+                <li><span class="bullet"></span><span>Request lagu maksimal H-2 minggu</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <label class="consent-box" id="consentBox">
+            <input type="checkbox" id="f_consent">
+            <span class="consent-text">Saya telah membaca dan menyetujui Ketentuan Booking Rana Entertainment (DP tanda jadi <strong>Rp 500.000</strong>, pelunasan maksimal <strong>H-2</strong>, DP hangus jika batal).</span>
+          </label>
+          <div id="err_consent" class="field-error hidden"></div>
+
+          <div class="transparency-note">
+            Pengiriman formulir ini adalah <strong>pengajuan jadwal awal</strong> (bukan konfirmasi final). Tanggal resmi terkunci setelah admin mengonfirmasi ketersediaan &amp; DP <strong>Rp 500.000</strong> diterima.
+          </div>
+        </section>
+      </div>
+
+      <!-- Kolom Kanan: Sticky Ringkasan Estimasi Biaya -->
+      <aside>
+        <div class="summary-card" id="summaryCard">
+          <h3 class="summary-title">Ringkasan Estimasi</h3>
+          <p class="summary-sub">Kalkulasi otomatis berdasarkan paket &amp; tambahan pilihan Anda.</p>
+
+          <div id="summaryItems"></div>
+
+          <div class="sum-divider"></div>
+
+          <div class="sum-total-row">
+            <span class="label">Estimasi Total Biaya</span>
+            <span class="val num" id="sumTotal">Rp 0</span>
+          </div>
+          <div class="transport-tag hidden" id="sumTransportNote">+ biaya transport (konfirmasi admin)</div>
+
+          <div class="dp-box">
+            <div class="dp-row dp-accent">
+              <span>Down Payment (DP) Tanda Jadi</span>
+              <strong class="num">Rp 500.000</strong>
+            </div>
+            <div class="dp-row">
+              <span>Estimasi Sisa Pelunasan (maks. H-2)</span>
+              <strong class="num" id="sumRemaining">Rp 0</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-wa btn-block" id="btnSubmitDesktop" style="margin-top:16px;">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.08.12.08.7-.16 1.38Z"/></svg>
+            Kirim Booking ke WhatsApp
+          </button>
+
+          <p style="font-size:11.4px; color:var(--text-dim); text-align:center; margin:10px 0 0;">
+            Admin: <strong style="color:var(--text-muted);">0812-2605-2040</strong>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Bar (Mobile) -->
+  <div class="mobile-sticky">
+    <div>
+      <div class="m-sticky-label">Estimasi Total</div>
+      <div class="m-sticky-val num" id="mStickyTotal">Rp 0</div>
+      <div class="m-sticky-dp">DP Tanda Jadi Rp 500.000</div>
+    </div>
+    <button type="button" class="btn btn-wa" id="btnSubmitMobile" style="padding:10px 15px; font-size:13px;">
+      Lanjut / Kirim WA
+    </button>
+  </div>
+
+  <!-- Footer Resmi -->
+  <footer class="site-footer">
+    <div style="font-family:var(--font-serif); font-size:16px; color:var(--gold-light); letter-spacing:1.2px;">Rana Entertainment</div>
+    <div class="footer-links">
+      <a href="https://wa.me/6281226052040" target="_blank" rel="noopener">WhatsApp: 0812-2605-2040</a>
+      <a href="https://www.instagram.com/ranaentertainment_/" target="_blank" rel="noopener">Instagram: @ranaentertainment_</a>
+    </div>
+    <div>&copy; 2026 Rana Entertainment. Formulir Pengajuan Booking Resmi.</div>
+  </footer>
+
+  <!-- Modal Konfirmasi Pengiriman -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="confirmModalTitle">Draft Pengajuan Booking Siap Dikirim</h3>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="ref-card">
+          <div class="ref-label">Kode Referensi Booking</div>
+          <div class="ref-code num" id="modalRefCode">RANA-20260000-XXXX</div>
+          <span class="ref-status">MENUNGGU KONFIRMASI ADMIN</span>
+        </div>
+
+        <p style="font-size:12.8px; color:var(--text-muted); margin:0 0 8px;">Preview pesan yang siap dikirim ke WhatsApp admin (<strong style="color:var(--text);">0812-2605-2040</strong>):</p>
+        <div class="wa-preview" id="modalWaPreview"></div>
+
+        <div class="modal-actions">
+          <a href="#" id="modalWaLink" target="_blank" rel="noopener" class="btn btn-wa full">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.08.12.08.7-.16 1.38Z"/></svg>
+            Buka WhatsApp Sekarang
+          </a>
+          <button type="button" class="btn btn-gold" id="btnCopyFormat">Salin Format Booking</button>
+          <button type="button" class="btn btn-dark" id="btnPrintDraft">Cetak / Simpan Ringkasan (PDF)</button>
+          <button type="button" class="btn btn-outline full" id="btnNewBooking">Buat Pengajuan Baru</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Sheet Khusus Cetak PDF (Draft Pengajuan Booking) -->
+  <div class="print-sheet" id="printSheet"></div>
+
+  <script>
+    /* =====================================================================
+       RANA ENTERTAINMENT — CLIENT-ONLY DATA RESMI 2026
+       Tidak menyimpan data booking di localStorage (privasi penuh).
+       ===================================================================== */
+    const ADMIN_WA = '6281226052040';
+    const DP_AMOUNT = 500000;
+
+    const CATEGORIES = [
+      { id: 'allgenre', name: 'Solo Organ All Genre', desc: 'Live music solo organ dengan pilihan lagu all genre. Pop Indo, Pop Barat, Dangdut, Campursari, Lagu Viral, dll.' },
+      { id: 'dangdut', name: 'Solo Organ Dangdut', desc: 'Live music solo organ spesialis dangdut klasik, koplo, campursari dan lagu ambyar kekinian.' },
+      { id: 'band', name: 'Band Package', desc: 'Formasi band penuh untuk acara pernikahan, gathering, kampus, hingga festival.' },
+      { id: 'campursari', name: 'Campursari & Orkes', desc: 'Sajian tradisional-modern meriah lengkap untuk hajatan, pernikahan adat, maupun panggung besar.' }
+    ];
+
+    const PACKAGES = [
+      // Kategori 1 — Solo Organ All Genre
+      { id: 'so-ag-1', cat: 'Solo Organ All Genre', name: 'Silver All Genre', price: 3000000, formation: '2 Singer, Keyboard, Saxophone' },
+      { id: 'so-ag-2', cat: 'Solo Organ All Genre', name: 'Gold All Genre', price: 3500000, formation: '2 Singer, Keyboard, Saxophone, Kendang atau Percussion', hasPercOption: true },
+      { id: 'so-ag-3', cat: 'Solo Organ All Genre', name: 'Platinum All Genre', price: 4000000, formation: '2 Singer, Keyboard, Saxophone, Kendang atau Percussion, Gitar Elektrik', hasPercOption: true },
+      // Kategori 2 — Solo Organ Dangdut
+      { id: 'so-dg-1', cat: 'Solo Organ Dangdut', name: 'Silver Dangdut', price: 2700000, formation: '2 Singer Female, MC Panggung, Keyboard, Kendang' },
+      { id: 'so-dg-2', cat: 'Solo Organ Dangdut', name: 'Gold Dangdut', price: 3000000, formation: '2 Singer Female, MC Panggung, Keyboard, Kendang, Gitar' },
+      { id: 'so-dg-3', cat: 'Solo Organ Dangdut', name: 'Platinum Dangdut', price: 3300000, formation: '2 Singer Female, MC Panggung, Keyboard, Kendang, Gitar, Suling' },
+      // Kategori 3 — Band Package
+      { id: 'bd-1', cat: 'Band Package', name: 'Mini Band Package', price: 4500000, formation: '2 Singer, 1 Keyboard, 1 Bass, 1 Saxophone, 1 Drum Pad' },
+      { id: 'bd-2', cat: 'Band Package', name: 'Full Band Package', price: 5000000, formation: '2 Singer, 1 Keyboard, 1 Bass, 1 Saxophone, 1 Drum Pad, 1 Gitar Elektrik' },
+      { id: 'bd-3', cat: 'Band Package', name: 'Keroncong Band', price: 5000000, formation: '2 Singer, 1 Cuk Keroncong, 1 Keyboard, 1 Bass, 1 Saxophone, 1 Drum Pad' },
+      { id: 'bd-4', cat: 'Band Package', name: 'Ambyar Band', price: 5500000, formation: '2 Singer, 1 Keyboard, 1 Bass, 1 Gitar Elektrik, 1 Drum Pad, 1 Saxophone, 1 Kendang' },
+      // Kategori 4 — Campursari & Orkes
+      { id: 'cs-1', cat: 'Campursari & Orkes', name: 'Campursari Ringkes', price: 3500000, formation: '2 Singer, 1 MC Panggung, 1 Keyboard, 1 Kendang, 2 Saron Gamelan' },
+      { id: 'cs-2', cat: 'Campursari & Orkes', name: 'Campursari Komplit', price: 7500000, formation: '4 Singer, 1 MC Panggung, 2 Keyboard, 1 Bass, 1 Gitar Elektrik, 1 Drum Akustik, 1 Kendang, 2 Saron Gamelan, 2 Demung Gamelan' },
+      { id: 'cs-3', cat: 'Campursari & Orkes', name: 'Dangdut Orkes', price: 7000000, formation: '4 Singer, 1 MC Panggung, 2 Keyboard, 1 Bass, 2 Gitar Elektrik, 1 Drum Akustik, 1 Kendang, 1 Suling, 1 Tamborin' }
+    ];
+
+    const ADDONS = [
+      { id: 'add-sound', name: 'Sound System', price: 3000000, desc: '1 Sound Man, 2 Crew, Sound Out, Sound Monitor, Genset, Durasi 1 Hari' },
+      { id: 'add-mc', name: 'Master Of Ceremony', price: 1000000, desc: 'MC profesional untuk memandu jalannya acara' },
+      { id: 'add-perc', name: 'Percussion', price: 700000, desc: 'Available untuk paket yang belum include Percussion' },
+      { id: 'add-violin', name: 'Violin', price: 700000, desc: 'Available untuk paket yang belum include Violin' }
+    ];
+
+    const DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+    // State in-memory sementara (hilang otomatis saat halaman ditutup)
+    const appState = {
+      activeCat: 'ALL',
+      selectedPackageId: null,
+      selectedAddonIds: new Set(),
+      lastSubmission: null
+    };
+
+    /* ================= HELPERS ================= */
+    function formatRp(n) {
+      return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function formatDateIndo(iso) {
+      if (!iso) return '-';
+      const [y, m, d] = iso.split('-').map(Number);
+      if (!y || !m || !d) return iso;
+      const dt = new Date(y, m - 1, d);
+      return `${DAYS_ID[dt.getDay()]}, ${dt.getDate()} ${MONTHS_ID[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+    function generateRefCode() {
+      const d = new Date();
+      const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let rand = '';
+      for (let i = 0; i < 4; i++) rand += chars.charAt(Math.floor(Math.random() * chars.length));
+      return `RANA-${stamp}-${rand}`;
+    }
+    function showToast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2800);
+    }
+
+    /* ================= RENDER UI ================= */
+    function renderCategoryTabs() {
+      const tabs = [{ name: 'ALL', label: 'Semua (13)' }, ...CATEGORIES.map(c => ({ name: c.name, label: c.name }))];
+      document.getElementById('categoryTabs').innerHTML = tabs.map(t => `
+        <button type="button" class="tab-btn ${appState.activeCat === t.name ? 'active' : ''}" data-cat="${esc(t.name)}">${esc(t.label)}</button>
+      `).join('');
+      document.querySelectorAll('#categoryTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.activeCat = btn.dataset.cat;
+          renderCategoryTabs();
+          renderPackages();
+        });
+      });
+    }
+
+    function renderPackages() {
+      const cats = appState.activeCat === 'ALL'
+        ? CATEGORIES
+        : CATEGORIES.filter(c => c.name === appState.activeCat);
+
+      document.getElementById('packagesContainer').innerHTML = cats.map(cat => {
+        const items = PACKAGES.filter(p => p.cat === cat.name);
+        return `
+          <div class="cat-block">
+            <div class="cat-title-bar">
+              <h3 class="cat-title">${esc(cat.name)}</h3>
+              <span class="cat-count">${items.length} Paket</span>
+            </div>
+            <p class="cat-desc">${esc(cat.desc)}</p>
+            <div class="pkg-grid">
+              ${items.map(p => {
+                const isSel = appState.selectedPackageId === p.id;
+                return `
+                  <button type="button" class="pkg-card ${isSel ? 'selected' : ''}" data-pkg="${p.id}" aria-pressed="${isSel}">
+                    <div class="pkg-top">
+                      <h4 class="pkg-name">${esc(p.name)}</h4>
+                      <span class="pkg-check" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>
+                      </span>
+                    </div>
+                    <div class="pkg-price num">${formatRp(p.price)}</div>
+                    <div class="pkg-formation"><strong>Formasi:</strong> ${esc(p.formation)}</div>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      document.querySelectorAll('.pkg-card').forEach(card => {
+        card.addEventListener('click', () => {
+          appState.selectedPackageId = card.dataset.pkg;
+          document.getElementById('err_package').classList.add('hidden');
+          renderPackages();
+          renderAddons();
+          updateSummary();
+        });
+      });
+    }
+
+    function renderAddons() {
+      const selPkg = PACKAGES.find(p => p.id === appState.selectedPackageId);
+      const percIncluded = !!(selPkg && selPkg.hasPercOption);
+
+      document.getElementById('addonsContainer').innerHTML = ADDONS.map(a => {
+        const isSel = appState.selectedAddonIds.has(a.id);
+        const showPercNote = a.id === 'add-perc' && percIncluded;
+        return `
+          <label class="addon-card ${isSel ? 'selected' : ''}">
+            <input type="checkbox" value="${a.id}" ${isSel ? 'checked' : ''}>
+            <div class="addon-body">
+              <div class="addon-name">${esc(a.name)}</div>
+              <div class="addon-price num">${formatRp(a.price)}</div>
+              <div class="addon-desc">${esc(a.desc)}</div>
+              ${showPercNote ? `<div class="info-chip">Paket pilihan Anda sudah mencakup opsi Kendang / Percussion</div>` : ''}
+            </div>
+          </label>`;
+      }).join('');
+
+      document.querySelectorAll('#addonsContainer input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) appState.selectedAddonIds.add(cb.value);
+          else appState.selectedAddonIds.delete(cb.value);
+          cb.closest('.addon-card').classList.toggle('selected', cb.checked);
+          updateSummary();
+        });
+      });
+    }
+
+    function getArea() {
+      const r = document.querySelector('input[name="area"]:checked');
+      return r ? r.value : 'Dalam Kota';
+    }
+
+    function updateSummary() {
+      const pkg = PACKAGES.find(p => p.id === appState.selectedPackageId);
+      const addons = ADDONS.filter(a => appState.selectedAddonIds.has(a.id));
+      const area = getArea();
+
+      let html = '';
+      let total = 0;
+
+      if (!pkg) {
+        html = `<div class="sum-empty">Belum ada paket utama dipilih. Silakan pilih paket di Langkah 1.</div>`;
+      } else {
+        total += pkg.price;
+        html += `<div class="sum-item"><span class="label"><strong>${esc(pkg.name)}</strong><br><span style="font-size:11.2px;">${esc(pkg.cat)}</span></span><span class="val num">${formatRp(pkg.price)}</span></div>`;
+      }
+
+      addons.forEach(a => {
+        total += a.price;
+        html += `<div class="sum-item"><span class="label">+ ${esc(a.name)}</span><span class="val num">${formatRp(a.price)}</span></div>`;
+      });
+
+      const remaining = Math.max(0, total - DP_AMOUNT);
+
+      document.getElementById('summaryItems').innerHTML = html;
+      document.getElementById('sumTotal').textContent = formatRp(total);
+      document.getElementById('sumRemaining').textContent = formatRp(remaining);
+      document.getElementById('mStickyTotal').textContent = formatRp(total);
+      document.getElementById('sumTransportNote').classList.toggle('hidden', area !== 'Luar Kota');
+    }
+
+    /* ================= VALIDATION & SUBMIT ================= */
+    function clearErrors() {
+      document.getElementById('globalError').classList.add('hidden');
+      document.querySelectorAll('.field-error').forEach(e => { e.classList.add('hidden'); e.textContent = ''; });
+      document.querySelectorAll('.is-invalid').forEach(e => e.classList.remove('is-invalid'));
+    }
+
+    function setFieldError(errId, inputEl, msg) {
+      const errEl = document.getElementById(errId);
+      if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); }
+      if (inputEl) inputEl.classList.add('is-invalid');
+    }
+
+    function handleSubmit() {
+      clearErrors();
+      let firstTarget = null;
+      const problems = [];
+
+      const pkg = PACKAGES.find(p => p.id === appState.selectedPackageId);
+      if (!pkg) {
+        const el = document.getElementById('err_package');
+        el.textContent = 'Silakan pilih salah satu paket utama terlebih dahulu.';
+        el.classList.remove('hidden');
+        problems.push('Paket utama belum dipilih');
+        firstTarget = firstTarget || document.getElementById('secPackage');
+      }
+
+      const nameEl = document.getElementById('f_name');
+      const name = nameEl.value.trim();
+      if (!name) {
+        setFieldError('err_name', nameEl, 'Nama pemesan wajib diisi.');
+        problems.push('Nama pemesan kosong');
+        firstTarget = firstTarget || nameEl;
+      }
+
+      const phoneEl = document.getElementById('f_phone');
+      const cleanPhone = phoneEl.value.replace(/[\s\-\(\)\.]/g, '');
+      const digitsOnly = cleanPhone.replace(/\D/g, '');
+      if (!cleanPhone || digitsOnly.length < 9) {
+        setFieldError('err_phone', phoneEl, 'Masukkan nomor WhatsApp aktif yang valid (minimal 9 digit).');
+        problems.push('Nomor WhatsApp tidak valid');
+        firstTarget = firstTarget || phoneEl;
+      }
+
+      const typeEl = document.getElementById('f_eventType');
+      let eventType = typeEl.value;
+      if (!eventType) {
+        setFieldError('err_eventType', typeEl, 'Pilih jenis acara Anda.');
+        problems.push('Jenis acara belum dipilih');
+        firstTarget = firstTarget || typeEl;
+      } else if (eventType === 'Lainnya') {
+        const otherEl = document.getElementById('f_eventOther');
+        const otherVal = otherEl.value.trim();
+        if (!otherVal) {
+          setFieldError('err_eventOther', otherEl, 'Sebutkan jenis acara Anda.');
+          problems.push('Jenis acara lainnya belum diisi');
+          firstTarget = firstTarget || otherEl;
+        } else {
+          eventType = otherVal;
+        }
+      }
+
+      const dateEl = document.getElementById('f_date');
+      const dateVal = dateEl.value;
+      if (!dateVal) {
+        setFieldError('err_date', dateEl, 'Tanggal acara wajib dipilih.');
+        problems.push('Tanggal acara kosong');
+        firstTarget = firstTarget || dateEl;
+      }
+
+      const timeEl = document.getElementById('f_time');
+      const timeVal = timeEl.value;
+      if (!timeVal) {
+        setFieldError('err_time', timeEl, 'Jam mulai perform wajib diisi.');
+        problems.push('Jam acara kosong');
+        firstTarget = firstTarget || timeEl;
+      }
+
+      const venueEl = document.getElementById('f_venue');
+      const venueVal = venueEl.value.trim();
+      if (!venueVal) {
+        setFieldError('err_venue', venueEl, 'Nama gedung atau alamat lengkap acara wajib diisi.');
+        problems.push('Alamat lokasi acara kosong');
+        firstTarget = firstTarget || venueEl;
+      }
+
+      const consentEl = document.getElementById('f_consent');
+      if (!consentEl.checked) {
+        const box = document.getElementById('consentBox');
+        box.classList.add('is-invalid');
+        setFieldError('err_consent', null, 'Harap centang persetujuan Ketentuan Booking terlebih dahulu.');
+        problems.push('Persetujuan ketentuan belum dicentang');
+        firstTarget = firstTarget || box;
+      }
+
+      if (problems.length > 0) {
+        const banner = document.getElementById('globalError');
+        document.getElementById('globalErrorText').innerHTML = `<strong>Mohon lengkapi data berikut:</strong> ${problems.join(', ')}.`;
+        banner.classList.remove('hidden');
+        if (firstTarget) firstTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const addons = ADDONS.filter(a => appState.selectedAddonIds.has(a.id));
+      const total = pkg.price + addons.reduce((s, a) => s + a.price, 0);
+      const remaining = Math.max(0, total - DP_AMOUNT);
+      const session = document.getElementById('f_session').value;
+      const area = getArea();
+      const dresscode = document.getElementById('f_dresscode').value.trim();
+      const notes = document.getElementById('f_notes').value.trim();
+      const refCode = generateRefCode();
+
+      const data = {
+        refCode, name, phone: cleanPhone, eventType, dateVal,
+        dateIndo: formatDateIndo(dateVal), timeVal, session, venueVal,
+        area, dresscode, notes, pkg, addons, total, remaining
+      };
+
+      const message = buildWaMessage(data);
+      const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+
+      appState.lastSubmission = { data, message, waUrl };
+      renderPrintSheet(data);
+
+      document.getElementById('modalRefCode').textContent = refCode;
+      document.getElementById('modalWaPreview').textContent = message;
+      document.getElementById('modalWaLink').href = waUrl;
+      document.getElementById('confirmModal').classList.remove('hidden');
+
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    function buildWaMessage(d) {
+      const addonLines = d.addons.length
+        ? d.addons.map(a => `  - ${a.name} (${formatRp(a.price)})`).join('\n')
+        : '  - -';
+
+      const jamLabel = d.session ? `${d.timeVal} WIB (${d.session})` : `${d.timeVal} WIB`;
+      const areaLabel = d.area === 'Luar Kota'
+        ? 'Luar Kota (+ biaya transport, konfirmasi admin)'
+        : 'Dalam Kota';
+      const totalSuffix = d.area === 'Luar Kota' ? ' (+ biaya transport, konfirmasi admin)' : '';
+
+      return [
+        `*PENGAJUAN BOOKING — RANA ENTERTAINMENT*`,
+        `*Kode Ref:* ${d.refCode}`,
+        ``,
+        `*DATA PEMESAN*`,
+        `Nama: ${d.name}`,
+        `No. WhatsApp: ${d.phone}`,
+        ``,
+        `*DETAIL ACARA*`,
+        `Jenis Acara: ${d.eventType}`,
+        `Tanggal: ${d.dateIndo}`,
+        `Jam Perform: ${jamLabel}`,
+        `Lokasi: ${d.venueVal}`,
+        `Area: ${areaLabel}`,
+        ``,
+        `*PAKET & ADDITIONAL*`,
+        `Paket: ${d.pkg.name} (${formatRp(d.pkg.price)})`,
+        `Formasi: ${d.pkg.formation}`,
+        `Additional:`,
+        addonLines,
+        `Request Dresscode: ${d.dresscode || '-'}`,
+        `Catatan / Request Lagu: ${d.notes || '-'}`,
+        ``,
+        `*ESTIMASI BIAYA*`,
+        `Total Paket + Additional: *${formatRp(d.total)}*${totalSuffix}`,
+        `DP Tanda Jadi: *${formatRp(DP_AMOUNT)}*`,
+        `Sisa Pelunasan (maks. H-2): *${formatRp(d.remaining)}*`,
+        ``,
+        `Saya telah membaca dan menyetujui ketentuan booking Rana Entertainment (DP Rp 500.000 sebagai tanda jadi, pelunasan maks. H-2, DP tidak dapat dikembalikan jika batal).`,
+        `Mohon konfirmasi ketersediaan tanggal & info rekening DP. Terima kasih!`
+      ].join('\n');
+    }
+
+    function renderPrintSheet(d) {
+      const rows = [
+        `<tr><td><strong>${esc(d.pkg.name)}</strong><div style="font-size:10.5px; color:#555;">Formasi: ${esc(d.pkg.formation)}</div></td><td style="text-align:right; font-weight:700;" class="num">${formatRp(d.pkg.price)}</td></tr>`,
+        ...d.addons.map(a => `<tr><td><strong>${esc(a.name)}</strong><div style="font-size:10.5px; color:#555;">Additional / Tambahan</div></td><td style="text-align:right;" class="num">${formatRp(a.price)}</td></tr>`)
+      ].join('');
+
+      document.getElementById('printSheet').innerHTML = `
+        <div class="ps-header">
+          <div>
+            <div style="font-family:var(--font-serif); font-size:28px; color:#11141D; line-height:1;">Rana</div>
+            <div style="font-size:9px; letter-spacing:3.2px; color:#9A762A; text-transform:uppercase; font-weight:700;">Entertainment</div>
+          </div>
+          <div style="text-align:right; font-size:11px; color:#4A515E;">
+            <div>WhatsApp: <strong>0812-2605-2040</strong></div>
+            <div>Instagram: <strong>@ranaentertainment_</strong></div>
+            <div>Kode Ref: <strong>${esc(d.refCode)}</strong></div>
+          </div>
+        </div>
+        <div class="ps-banner">DRAFT PENGAJUAN BOOKING — MENUNGGU KONFIRMASI ADMIN</div>
+        <div class="ps-grid">
+          <div class="ps-box">
+            <h4>Data Pemesan</h4>
+            <div><strong>${esc(d.name)}</strong></div>
+            <div>WA: ${esc(d.phone)}</div>
+            <div>Dresscode: ${esc(d.dresscode || '-')}</div>
+          </div>
+          <div class="ps-box">
+            <h4>Detail Acara</h4>
+            <div>Jenis: <strong>${esc(d.eventType)}</strong></div>
+            <div>Tanggal: <strong>${esc(d.dateIndo)}</strong></div>
+            <div>Jam: ${esc(d.timeVal)} WIB ${d.session ? '(' + esc(d.session) + ')' : ''}</div>
+            <div>Area: ${esc(d.area)}</div>
+            <div>Lokasi: ${esc(d.venueVal)}</div>
+          </div>
+        </div>
+        <table class="ps-table">
+          <thead><tr><th>Paket &amp; Additional Pilihan</th><th style="text-align:right; width:160px;">Estimasi Harga</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        ${d.notes ? `<div style="margin-bottom:14px; font-size:11px;"><strong>Catatan / Request Lagu:</strong> ${esc(d.notes)}</div>` : ''}
+        <div class="ps-summary">
+          <div class="ps-sum-row"><span>Estimasi Total</span><strong class="num">${formatRp(d.total)}</strong></div>
+          <div class="ps-sum-row"><span>DP Tanda Jadi</span><strong class="num">${formatRp(DP_AMOUNT)}</strong></div>
+          <div class="ps-sum-row dark"><span>Sisa Pelunasan (H-2)</span><span class="num gold">${formatRp(d.remaining)}</span></div>
+        </div>
+        <div class="ps-note">
+          <strong>Catatan Penting:</strong> Dokumen ini adalah <em>draft pengajuan booking</em> (bukan Invoice/Kwitansi Lunas). Tanggal resmi terkunci setelah admin mengonfirmasi ketersediaan jadwal &amp; DP Rp 500.000 diterima.${d.area === 'Luar Kota' ? ' *Belum termasuk tambahan biaya transport luar kota (konfirmasi admin).' : ''}
+        </div>
+      `;
+    }
+
+    function copyFormat() {
+      if (!appState.lastSubmission) return;
+      const text = appState.lastSubmission.message;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Format booking berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin teks. Silakan salin manual.');
+      }
+      ta.remove();
+    }
+
+    function resetBookingForm() {
+      appState.selectedPackageId = null;
+      appState.selectedAddonIds.clear();
+      appState.lastSubmission = null;
+      ['f_name','f_phone','f_eventType','f_eventOther','f_date','f_time','f_session','f_venue','f_dresscode','f_notes'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('otherEventWrap').classList.add('hidden');
+      document.getElementById('dateFormattedHint').classList.add('hidden');
+      document.querySelector('input[name="area"][value="Dalam Kota"]').checked = true;
+      document.getElementById('areaDalamCard').classList.add('selected');
+      document.getElementById('areaLuarCard').classList.remove('selected');
+      document.getElementById('f_consent').checked = false;
+      clearErrors();
+      renderPackages();
+      renderAddons();
+      updateSummary();
+      document.getElementById('confirmModal').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Formulir siap untuk pengajuan baru.');
+    }
+
+    /* ================= INIT & EVENTS ================= */
+    document.getElementById('f_date').setAttribute('min', todayISO());
+
+    document.getElementById('f_date').addEventListener('change', (e) => {
+      const hint = document.getElementById('dateFormattedHint');
+      if (e.target.value) {
+        hint.textContent = 'Tanggal dipilih: ' + formatDateIndo(e.target.value);
+        hint.classList.remove('hidden');
+      } else {
+        hint.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('f_eventType').addEventListener('change', (e) => {
+      document.getElementById('otherEventWrap').classList.toggle('hidden', e.target.value !== 'Lainnya');
+    });
+
+    document.querySelectorAll('input[name="area"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('areaDalamCard').classList.toggle('selected', getArea() === 'Dalam Kota');
+        document.getElementById('areaLuarCard').classList.toggle('selected', getArea() === 'Luar Kota');
+        updateSummary();
+      });
+    });
+
+    document.getElementById('btnSubmitDesktop').addEventListener('click', handleSubmit);
+    document.getElementById('btnSubmitMobile').addEventListener('click', handleSubmit);
+    document.getElementById('btnCloseModal').addEventListener('click', () => document.getElementById('confirmModal').classList.add('hidden'));
+    document.getElementById('btnCopyFormat').addEventListener('click', copyFormat);
+    document.getElementById('btnPrintDraft').addEventListener('click', () => window.print());
+    document.getElementById('btnNewBooking').addEventListener('click', resetBookingForm);
+
+    renderCategoryTabs();
+    renderPackages();
+    renderAddons();
+    updateSummary();
+  </script>
+</body>
+</html>
